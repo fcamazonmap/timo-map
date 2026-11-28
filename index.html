@@ -1693,14 +1693,24 @@
     #acct-box{transform:translateY(28px) scale(.92);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.3,1.25),opacity .25s ease}
     #acct-overlay.on #acct-box{transform:none;opacity:1}
     #acct-overlay.on #acct-box>div>*{animation:acctUp .45s cubic-bezier(.2,.8,.3,1) both}
-    #acct-overlay.on #acct-box>div>*:nth-child(2){animation-delay:.05s}#acct-overlay.on #acct-box>div>*:nth-child(3){animation-delay:.1s}#acct-overlay.on #acct-box>div>*:nth-child(4){animation-delay:.15s}
+    #acct-overlay.on #acct-box>div>*:nth-child(2){animation-delay:.05s}#acct-overlay.on #acct-box>div>*:nth-child(3){animation-delay:.1s}#acct-overlay.on #acct-box>div>*:nth-child(4){animation-delay:.15s}#acct-overlay.on #acct-box>div>*:nth-child(n+5){animation-delay:.2s}
     @keyframes acctUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
     #acct-box.shake{animation:acctShake .4s ease}
     @keyframes acctShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
     @media (prefers-reduced-motion:reduce){#acct-overlay,#acct-box,#acct-overlay.on #acct-box>div>*{transition:none!important;animation:none!important}}
-    #acct-box{width:100%;max-width:340px;padding:22px;border-radius:16px;background-color:var(--bg-header);color:var(--text-header);font-family:var(--font-display)}
+    #acct-box{width:100%;max-width:340px;padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background-color:var(--bg-header);color:var(--text-header);font-family:var(--font-display)}
     #acct-box h3{margin:0 0 6px;font-size:18px}#acct-box p{margin:0 0 10px;font-size:13px;opacity:.85}
     #acct-box input{width:100%;height:42px;margin:5px 0;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#fff;color:#111;font-size:14px;box-sizing:border-box}
+    .acct-link{background:none;border:0;padding:0;color:var(--accent-color);cursor:pointer;font:inherit;text-decoration:underline}
+    #acct-box .acct-sw{margin:12px 0 0;text-align:center}
+    #acct-pend h3{font-size:22px;margin-bottom:10px}
+    #acct-pend #acct-pm{opacity:.65;line-height:1.4}
+    #acct-pend .acct-contact{opacity:1;font-size:14px;margin:14px 0 2px}
+    #acct-pend .tel{display:inline-block;color:var(--accent-color);font-size:14px}
+    #acct-pend .acct-row{display:flex;gap:8px;margin:12px 0 18px}
+    #acct-pend .acct-row .acct-btn.alt{width:auto;margin:0;padding:0 16px;height:42px;font-size:13px;font-weight:500;border-radius:12px}
+    #acct-wa{width:40px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25);border-radius:12px;color:#25d366}
+    #acct-pend>.acct-btn{height:52px;border-radius:12px;font-size:16px;font-weight:500}
     #acct-err{min-height:18px;margin-top:8px;font-size:13px;color:#ff9d9d}
     @media (max-width:768px){#logout-btn{bottom:12px;left:192px;height:40px}#guest-card{top:12px;right:12px;left:12px;width:auto}}
     /* ===== Phone layout (<=768px) ===== */
@@ -1850,11 +1860,24 @@
     <div id="guest-card"><b>Log in to unlock more</b><p id="guest-msg">Route calculator, nearby facilities, show-all and settings need an approved account.</p><button class="acct-btn" id="guest-btn">Log in / Create account</button></div>
     <button id="logout-btn" title="Log out">Log out</button>
     <div id="acct-overlay"><div id="acct-box">
-      <div id="acct-login"><h3>Log in</h3><p>Create an account or log in. New accounts are approved by the admin.</p>
+      <div id="acct-login"><h3>Log in</h3><p>Log in to your account.</p>
         <form id="acct-form"><input type="email" id="acct-email" placeholder="Email" autocomplete="email"><input type="password" id="acct-pw" placeholder="Password" autocomplete="current-password">
-        <button class="acct-btn" type="submit" id="acct-go">Log in</button><button class="acct-btn alt" type="button" id="acct-su">Create account</button></form>
+        <button class="acct-btn" type="submit" id="acct-go">Log in</button></form>
+        <p class="acct-sw">No account yet? <button type="button" class="acct-link" id="acct-to-su">Create account</button></p>
         <button class="acct-btn alt" type="button" id="acct-close">Close</button></div>
-      <div id="acct-pend" style="display:none"><h3>Almost there</h3><p id="acct-pm"></p><button class="acct-btn" id="acct-re">Check again</button><button class="acct-btn alt" id="acct-out">Log out</button><button class="acct-btn alt" id="acct-close2">Close</button></div>
+      <div id="acct-signup" style="display:none"><h3>Create account</h3><p>Use your email and choose a password. New accounts are approved by the admin.</p>
+        <form id="acct-sform"><input type="email" id="acct-semail" placeholder="Email" autocomplete="email"><input type="password" id="acct-spw" placeholder="Password (min. 6 characters)" autocomplete="new-password">
+        <button class="acct-btn" type="submit" id="acct-sgo">Create account</button></form>
+        <p class="acct-sw">Already have an account? <button type="button" class="acct-link" id="acct-to-li">Log in</button></p>
+        <button class="acct-btn alt" type="button" id="acct-close-s">Close</button></div>
+      <div id="acct-confirm" style="display:none"><h3>Confirm your email</h3><p>We sent a confirmation link to <b id="acct-cm"></b>. Open it and this page will continue automatically.</p>
+        <button class="acct-btn" type="button" id="acct-resend">Resend email</button>
+        <button class="acct-btn alt" type="button" id="acct-back">Back</button></div>
+      <div id="acct-pend" style="display:none"><h3>Almost there</h3><p id="acct-pm"></p><p class="acct-contact" id="acct-pl"></p>
+        <a class="tel" id="acct-tel" href="tel:+40748228043">0748 228 043</a>
+        <div class="acct-row"><button class="acct-btn alt" type="button" id="acct-copy">Copy number</button>
+        <a id="acct-wa" href="https://wa.me/40748228043" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 00-8.45 15.05L2 22l5.1-1.34A9.9 9.9 0 1012.04 2zm0 1.8a8.1 8.1 0 11-4.13 15.07l-.3-.18-3.02.79.81-2.95-.2-.31A8.1 8.1 0 0112.04 3.8zM8.7 7.5c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.06 3.3 5.1 4.5 2.5 1 3.03.8 3.57.75.55-.05 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.2-.24-.58-.49-.5-.67-.51h-.57z"/></svg></a></div>
+        <button class="acct-btn" id="acct-re">Check again</button><button class="acct-btn alt" id="acct-out">Log out</button></div>
       <div id="acct-err"></div>
     </div></div>
 
@@ -4049,12 +4072,22 @@
     window.__mask=c=>approved?c:String(c).replace(/[A-Za-z0-9]/g,'8');
     const err=t=>{g('acct-err').textContent=t||'';if(t){const b=g('acct-box');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}};
     function open_(on){g('acct-overlay').classList.toggle('on',on);err('')}
-    function view(){const pend=status==='pending'||status==='rejected';g('acct-login').style.display=pend?'none':'';g('acct-pend').style.display=pend?'':'none';
-      g('acct-pm').textContent=status==='rejected'?'Your account request was declined. Contact the admin if you think this is a mistake.':'Your account is waiting for admin approval. Once approved, log in again or tap Check again.';
-      g('guest-btn').textContent=pend?'Check approval status':'Log in / Create account';
-      g('guest-msg').textContent=pend?'Your account is waiting for admin approval.':'Route calculator, nearby facilities, show-all and settings need an approved account.'}
-    const DEF='Create an account or log in. New accounts are approved by the admin.';
-    function openLogin(msg){view();g('acct-login').querySelector('p').textContent=typeof msg==='string'?msg:DEF;open_(true)}
+    let screen='login',pendEmail='',pendPw='',poll=null,fromLink=/access_token=|[?&]code=|type=signup/.test(location.href);
+    const SCR=['login','signup','confirm','pend'],isPend=()=>status==='pending'||status==='rejected';
+    function setPend(){const rej=status==='rejected';
+      g('acct-pm').textContent=rej?'Your account request was declined.':'Your account is waiting for admin approval. Once it is approved you can start training.';
+      g('acct-pl').textContent=rej?'If you think this is a mistake, contact me at':"If it isn't approved within 2 hours, contact me at"}
+    async function tick(){try{await sb.auth.signInWithPassword({email:pendEmail,password:pendPw})}catch(e){}}
+    function show(sc){screen=sc;SCR.forEach(n=>g('acct-'+n).style.display=n===sc?'':'none');err('');
+      clearInterval(poll);poll=null;
+      if(sc==='confirm'){g('acct-cm').textContent=pendEmail;poll=setInterval(tick,4000)}
+      if(sc==='pend')setPend()}
+    function view(){
+      if(isPend()){if(screen!=='pend')show('pend');else setPend()}else if(screen==='pend')show('login');
+      g('guest-btn').textContent=isPend()?'Check approval status':'Log in / Create account';
+      g('guest-msg').textContent=isPend()?'Your account is waiting for admin approval.':'Route calculator, nearby facilities, show-all and settings need an approved account.'}
+    const DEF='Log in to your account.';
+    function openLogin(msg){view();if(screen==='login')g('acct-login').querySelector('p').textContent=typeof msg==='string'?msg:DEF;open_(true)}
     window.__gate={ok:()=>approved,login:openLogin};
     const GK='fcGuestSearches';
     const used=()=>{try{return JSON.parse(localStorage.getItem(GK)||'[]')}catch(e){return[]}};
@@ -4075,30 +4108,49 @@
         status=p?p.status:'pending';approved=status==='approved'}
       document.body.classList.toggle('authed',approved);g('logout-btn').textContent=approved?'Log out':'Log in';view();
       if(approved)open_(false);
+      else if(fromLink&&isPend()){fromLink=false;open_(true)}
     }
     ['handleFacilityClick','handleFacilityClickByCode','calculateAndDrawRoute','triggerBoxRoute','addFacilityFromForm','importFacilitiesFromCSV','removeCustomFacility','updateUserPreferences'].forEach(n=>{
       const f=window[n];if(typeof f!=='function')return;
       window[n]=function(){if(!approved){openLogin();return}return f.apply(this,arguments)};
     });
-    async function go(up){
+    const redir=location.origin+location.pathname;
+    async function doLogin(){
       const email=g('acct-email').value.trim(),pw=g('acct-pw').value;
       if(!email||!pw){err('Enter your email and password.');return}
       err('');
       try{
-        const r=up?await sb.auth.signUp({email:email,password:pw,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email:email,password:pw});
-        if(r.error)err(r.error.message);
-        else if(r.data&&r.data.session){await check();if(approved)location.reload()}
-        else err('Account created. Confirm your email if asked, then log in. The admin must approve it before you get access.');
+        const r=await sb.auth.signInWithPassword({email:email,password:pw});
+        if(r.error){if(/not confirmed/i.test(r.error.message)){pendEmail=email;pendPw=pw;show('confirm')}else err(r.error.message)}
+        else{await check();if(approved)location.reload()}
       }catch(x){err('Could not reach the login server. Try again.')}
     }
-    g('acct-form').onsubmit=e=>{e.preventDefault();go(false)};
-    g('acct-su').onclick=()=>go(true);
-    g('guest-btn').onclick=()=>status==='pending'||status==='rejected'?check().then(openLogin):openLogin();
+    async function doSignup(){
+      const email=g('acct-semail').value.trim(),pw=g('acct-spw').value;
+      if(!email||!pw){err('Enter your email and a password.');return}
+      if(pw.length<6){err('Password must be at least 6 characters.');return}
+      err('');
+      try{
+        const r=await sb.auth.signUp({email:email,password:pw,options:{emailRedirectTo:redir}});
+        if(r.error)err(r.error.message);
+        else if(r.data&&r.data.session){await check();if(approved)location.reload()}
+        else if(r.data&&r.data.user&&r.data.user.identities&&!r.data.user.identities.length)err('An account with this email already exists. Log in instead.');
+        else{pendEmail=email;pendPw=pw;show('confirm')}
+      }catch(x){err('Could not reach the login server. Try again.')}
+    }
+    g('acct-form').onsubmit=e=>{e.preventDefault();doLogin()};
+    g('acct-sform').onsubmit=e=>{e.preventDefault();doSignup()};
+    g('acct-to-su').onclick=()=>show('signup');
+    g('acct-to-li').onclick=g('acct-back').onclick=()=>show('login');
+    g('acct-resend').onclick=async()=>{const b=g('acct-resend');try{const r=await sb.auth.resend({type:'signup',email:pendEmail,options:{emailRedirectTo:redir}});if(r.error){err(r.error.message);return}b.textContent='Email sent';setTimeout(()=>b.textContent='Resend email',2500)}catch(e){err('Could not resend. Try again.')}};
+    g('acct-copy').onclick=async()=>{const b=g('acct-copy');try{await navigator.clipboard.writeText('0748 228 043')}catch(e){const t=document.createElement('textarea');t.value='0748 228 043';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}b.textContent='Copied';setTimeout(()=>b.textContent='Copy number',1800)};
+    g('guest-btn').onclick=()=>isPend()?check().then(openLogin):openLogin();
     g('acct-re').onclick=()=>check().then(()=>{if(approved)location.reload()});
     const out=async()=>{try{await sb.auth.signOut()}catch(e){}location.reload()};
     g('acct-out').onclick=out;g('logout-btn').onclick=()=>approved?out():openLogin();
-    g('acct-close').onclick=g('acct-close2').onclick=()=>open_(false);
-    sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')check()});
+    g('acct-close').onclick=g('acct-close-s').onclick=()=>open_(false);
+    g('acct-overlay').addEventListener('mousedown',e=>{if(e.target===e.currentTarget)open_(false)});
+    sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')check();else if(ev==='SIGNED_IN'&&screen==='confirm')setTimeout(()=>check().then(()=>open_(true)),0)});
     document.addEventListener('click',function(e){
       if(approved)return;
       if(e.target.closest('#sidebar,#route-planner,#tab-preferences,#tab-facilities .settings-tab-content,.custom-map-label,#map .leaflet-marker-icon:not(.marker-cluster)')){e.preventDefault();e.stopPropagation();openLogin()}
