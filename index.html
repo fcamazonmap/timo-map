@@ -556,6 +556,92 @@
       transition: background 0.2s;
     }
 
+    .card-end-label.stop-break:not(.copied) {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .card-end-label.stop-break:not(.copied)::after {
+      border-top-color: #2563eb;
+    }
+
+    .card-end-label.stop-rest:not(.copied) {
+      background: #7c3aed;
+      color: #fff;
+    }
+
+    .card-end-label.stop-rest:not(.copied)::after {
+      border-top-color: #7c3aed;
+    }
+
+    #route-planner .input-wrapper {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    #route-planner .input-wrapper input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .copy-coords-btn {
+      flex-shrink: 0;
+      width: 28px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1.5px solid var(--dropdown-border);
+      background: var(--card-bg);
+      color: var(--card-text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .copy-coords-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .copy-coords-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .copy-coords-btn.copied {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    .copy-coords-btn.failed {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    .route-rest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--card-text);
+    }
+
+    .route-rest-row select {
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 12px;
+      background: var(--card-bg);
+      color: var(--card-text);
+    }
+
     .card-end-label.copied {
       background: #22c55e;
     }
@@ -1810,7 +1896,7 @@
       #route-planner.open #route-planner-header{background:none;color:var(--text-header);margin-bottom:0;padding-bottom:8px}
       #route-planner.open #route-planner-header h2{font-weight:700}
       #route-planner-body{max-height:0;overflow:hidden;padding:0 14px;background:none;transition:max-height .32s ease}
-      #route-planner.open #route-planner-body{max-height:440px;overflow:visible;padding-bottom:14px}
+      #route-planner.open #route-planner-body{max-height:520px;overflow:visible;padding-bottom:14px}
       #route-planner .route-field label{display:none}
       #route-planner .route-fields-with-swap{display:flex;align-items:center;gap:10px}
       #route-planner .route-fields-stack{flex:1;min-width:0}
@@ -1824,6 +1910,11 @@
       #route-planner .route-actions{margin-top:4px}
       #route-planner .route-break-toggle{color:var(--text-header);font-size:13px;margin:0 2px 2px}
       #route-planner .route-card-field{margin:0}
+      #route-planner .route-rest-row{color:var(--text-header);font-size:13px;margin:0 2px}
+      #route-planner .route-rest-row select{height:38px;font-size:14px}
+      #route-planner .copy-coords-btn{width:42px;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:var(--text-header)}
+      #route-planner .copy-coords-btn.copied{background:#22c55e;color:#fff}
+      #route-planner .copy-coords-btn.failed{background:#ef4444;color:#fff}
       #btn-calc-route{width:100%;height:50px;border:0;border-radius:14px;font-size:16px;font-weight:700;background:var(--accent-color);color:var(--accent-text)}
       #route-planner .autocomplete-suggestions{top:auto;bottom:100%;z-index:10}
       #sidebar{display:none;top:calc(132px + env(safe-area-inset-top,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));left:8px;right:8px;width:auto;max-height:none;border-radius:24px;z-index:1700}
@@ -1880,6 +1971,7 @@
               <label>Origin (facility code or coordinates):</label>
               <div class="input-wrapper">
                 <input type="text" id="route-from" placeholder="e.g. DTM3 or 48.7758, 9.1829" autocomplete="off">
+                <button type="button" class="copy-coords-btn" onclick="copyRoutePointCoords('route-from', this)" title="Copy origin coordinates"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
                 <div id="dropdown-route-from" class="autocomplete-suggestions"></div>
               </div>
             </div>
@@ -1888,6 +1980,7 @@
               <label>Destination (facility code or coordinates):</label>
               <div class="input-wrapper">
                 <input type="text" id="route-to" placeholder="e.g. STR2 or 48.90, 8.70" autocomplete="off">
+                <button type="button" class="copy-coords-btn" onclick="copyRoutePointCoords('route-to', this)" title="Copy destination coordinates"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
                 <div id="dropdown-route-to" class="autocomplete-suggestions"></div>
               </div>
             </div>
@@ -1908,6 +2001,14 @@
             <input type="checkbox" id="route-add-break" checked>
             <span>Add 45 min break (over 4h 30m)</span>
           </label>
+          <div id="route-rest-wrap" class="route-rest-row" style="display:none">
+            <label for="route-daily-rest">Over 9h driving — daily rest:</label>
+            <select id="route-daily-rest">
+              <option value="0">None</option>
+              <option value="9">9h rest</option>
+              <option value="11">11h rest</option>
+            </select>
+          </div>
           <div class="route-field route-card-field">
             <label for="route-card-time">Driver card time left:</label>
             <input type="text" id="route-card-time" placeholder="Card time, e.g. 8h or 3h20" autocomplete="off" inputmode="text">
@@ -2668,6 +2769,7 @@
     let currentRoutePolyline = null;
     let lastRouteInfo = null;
     let cardEndMarker = null;
+    let routeStopMarkers = [];
     let cardEndLookupId = 0;
     let boxMarkers = [];
     let circlesVisible = true;
@@ -3661,6 +3763,8 @@
       }
       removeCardEndMarker();
       lastRouteInfo = null;
+      const restWrapEl = document.getElementById('route-rest-wrap');
+      if (restWrapEl) restWrapEl.style.display = 'none';
       boxMarkers.forEach(m => map.removeLayer(m));
       boxMarkers = [];
     }
@@ -3985,105 +4089,183 @@
 
     function removeCardEndMarker() {
       cardEndLookupId++;
-      if (cardEndMarker) {
-        map.removeLayer(cardEndMarker);
-        cardEndMarker = null;
+      routeStopMarkers.forEach(m => map.removeLayer(m));
+      routeStopMarkers = [];
+      cardEndMarker = null;
+    }
+
+    function formatCoords(lat, lng) {
+      return `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    }
+
+    // Pin on the route (card end, 45m break or daily rest). Click copies its coordinates.
+    function addRouteStopPin(pos, kind, text) {
+      const coordsText = formatCoords(pos[0], pos[1]);
+      const marker = L.marker(pos, {
+        icon: L.divIcon({
+          className: 'label-container-icon',
+          html: `<div class="card-end-label stop-${kind}" title="Click to copy coordinates"></div>`,
+          iconSize: [0, 0]
+        }),
+        zIndexOffset: kind === 'card' ? 1100 : 1000
+      }).addTo(map);
+
+      const getEl = () => marker.getElement() && marker.getElement().querySelector('.card-end-label');
+      marker.labelText = text;
+      marker.setLabel = t => {
+        marker.labelText = t;
+        const el = getEl();
+        if (el && !el.classList.contains('copied')) el.textContent = t;
+      };
+      marker.setLabel(text);
+
+      marker.on('click', () => {
+        copyTextToClipboard(coordsText).then(ok => {
+          const el = getEl();
+          if (!el) return;
+          el.textContent = ok ? `✓ Copied ${coordsText}` : `Copy failed: ${coordsText}`;
+          el.classList.toggle('copied', ok);
+          clearTimeout(el._resetTimer);
+          el._resetTimer = setTimeout(() => {
+            el.classList.remove('copied');
+            el.textContent = marker.labelText;
+          }, 1800);
+        });
+      });
+
+      routeStopMarkers.push(marker);
+      return marker;
+    }
+
+    function flashButton(btn, cls) {
+      btn.classList.remove('copied', 'failed');
+      btn.classList.add(cls);
+      clearTimeout(btn._flashTimer);
+      btn._flashTimer = setTimeout(() => btn.classList.remove(cls), 1500);
+    }
+
+    function copyRoutePointCoords(inputId, btn) {
+      const raw = document.getElementById(inputId).value;
+      const resolved = resolveRoutePoint(raw);
+      if (!resolved.point) {
+        flashButton(btn, 'failed');
+        btn.title = raw.trim() ? 'Unknown facility code or coordinates' : 'Type a facility code or coordinates first';
+        return;
       }
+      const text = formatCoords(resolved.point.lat, resolved.point.lng);
+      copyTextToClipboard(text).then(ok => {
+        flashButton(btn, ok ? 'copied' : 'failed');
+        btn.title = ok ? `Copied ${text}` : `Copy failed: ${text}`;
+      });
     }
 
     function renderRouteSummary() {
       if (!lastRouteInfo) return;
       const { p1, p2, distanceKm, coordinates } = lastRouteInfo;
 
+      removeCardEndMarker();
+      const lookupId = cardEndLookupId;
+
       const driveHours = distanceKm / TRUCK_SPEED_KMH;
       const addBreak = document.getElementById('route-add-break').checked;
-      const breaksNeeded = Math.max(0, Math.ceil(driveHours / DRIVE_BLOCK_HOURS - 1e-9) - 1);
-      const breaks = addBreak ? breaksNeeded : 0;
-      const totalHours = driveHours + breaks * BREAK_HOURS;
+
+      const restWrap = document.getElementById('route-rest-wrap');
+      const needsRest = driveHours > 9 + 1e-9;
+      restWrap.style.display = needsRest ? '' : 'none';
+      const restHours = needsRest ? (Number(document.getElementById('route-daily-rest').value) || 0) : 0;
+
+      // A stop is due after every 4h 30m of driving; every second one (9h) can be the daily rest
+      const stopsDue = Math.max(0, Math.ceil(driveHours / DRIVE_BLOCK_HOURS - 1e-9) - 1);
+      const stops = [];
+      for (let k = 1; k <= stopsDue; k++) {
+        const atHours = k * DRIVE_BLOCK_HOURS;
+        if (k % 2 === 0 && restHours) stops.push({ atHours, kind: 'rest', dur: restHours });
+        else if (addBreak) stops.push({ atHours, kind: 'break', dur: BREAK_HOURS });
+      }
+      const breakCount = stops.filter(x => x.kind === 'break').length;
+      const restCount = stops.filter(x => x.kind === 'rest').length;
+      const totalHours = driveHours + stops.reduce((sum, x) => sum + x.dur, 0);
 
       let msg = `Route: <strong>${p1.code}</strong> ➔ <strong>${p2.code}</strong> | Distance: <strong>${distanceKm.toFixed(1)} km</strong> | Est. Truck Time: <strong>${formatHours(totalHours)}</strong>`;
-      if (breaks > 0) {
-        msg += ` (${formatHours(driveHours)} driving + ${breaks > 1 ? breaks + ' × ' : ''}45m break, max 90 km/h)`;
-      } else if (breaksNeeded > 0) {
+      const parts = [];
+      if (breakCount) parts.push(`${breakCount > 1 ? breakCount + ' × ' : ''}45m break`);
+      if (restCount) parts.push(`${restCount > 1 ? restCount + ' × ' : ''}${restHours}h rest`);
+      if (parts.length) {
+        msg += ` (${formatHours(driveHours)} driving + ${parts.join(' + ')}, max 90 km/h)`;
+      } else if (stopsDue > 0) {
         msg += ` (max 90 km/h, over 4h 30m — break not added)`;
       } else {
         msg += ` (max 90 km/h)`;
       }
+      if (needsRest && !restHours) msg += ` | Over 9h driving — pick a daily rest`;
 
-      removeCardEndMarker();
-      const cardInput = document.getElementById('route-card-time');
-      const cardRaw = cardInput.value;
+      // Geocode queue (Nominatim allows ~1 request per second)
+      const lookups = [];
+
+      stops.forEach(stop => {
+        const pos = pointAlongRoute(coordinates, (stop.atHours * TRUCK_SPEED_KMH) / distanceKm);
+        const label = stop.kind === 'rest' ? `🛏 ${stop.dur}h rest` : `☕ 45m break`;
+        const marker = addRouteStopPin(pos, stop.kind, label);
+        lookups.push({ marker, label, pos });
+      });
+
+      const cardRaw = document.getElementById('route-card-time').value;
       const cardHours = parseCardTime(cardRaw);
+      let finalMsg = msg;
 
       if (cardRaw.trim() && cardHours === null) {
-        msg += ` | <strong>Card time not understood</strong> — try 3:20 or 3h20`;
-        showBanner(msg);
-        return;
-      }
-
-      if (cardHours !== null) {
+        finalMsg += ` | <strong>Card time not understood</strong> — try 8h or 3h20`;
+      } else if (cardHours !== null) {
         const cardKm = cardHours * TRUCK_SPEED_KMH;
         if (cardKm >= distanceKm) {
-          msg += ` | Card: reaches <strong>${p2.code}</strong> with <strong>${formatHours(cardHours - driveHours)}</strong> left`;
-          showBanner(msg);
-          return;
-        }
-
-        const pos = pointAlongRoute(coordinates, cardKm / distanceKm);
-        const kmLeft = distanceKm - cardKm;
-        const lookupId = cardEndLookupId;
-
-        cardEndMarker = L.marker(pos, {
-          icon: L.divIcon({
-            className: 'label-container-icon',
-            html: `<div class="card-end-label" title="Click to copy coordinates">⏱ Card ends</div>`,
-            iconSize: [0, 0]
-          }),
-          zIndexOffset: 1000
-        }).addTo(map);
-        let cardEndLabelText = '⏱ Card ends';
-        const coordsText = `${pos[0].toFixed(5)}, ${pos[1].toFixed(5)}`;
-        cardEndMarker.on('click', () => {
-          const el = cardEndMarker && cardEndMarker.getElement() && cardEndMarker.getElement().querySelector('.card-end-label');
-          copyTextToClipboard(coordsText).then(ok => {
-            if (!el) return;
-            el.textContent = ok ? `✓ Copied ${coordsText}` : `Copy failed: ${coordsText}`;
-            el.classList.toggle('copied', ok);
-            clearTimeout(el._resetTimer);
-            el._resetTimer = setTimeout(() => {
-              el.textContent = cardEndLabelText;
-              el.classList.remove('copied');
-            }, 1800);
+          finalMsg += ` | Card: reaches <strong>${p2.code}</strong> with <strong>${formatHours(cardHours - driveHours)}</strong> left`;
+        } else {
+          const pos = pointAlongRoute(coordinates, cardKm / distanceKm);
+          const kmLeft = distanceKm - cardKm;
+          cardEndMarker = addRouteStopPin(pos, 'card', '⏱ Card ends');
+          const cardMsg = msg + ` | Card ends after <strong>${cardKm.toFixed(0)} km</strong> (${kmLeft.toFixed(0)} km short)`;
+          finalMsg = cardMsg + ` — finding place…`;
+          lookups.unshift({
+            marker: cardEndMarker,
+            label: '⏱ Card ends',
+            pos,
+            onPlace: place => showBanner(cardMsg + ` near <strong>${place}</strong>`),
+            onFail: () => showBanner(cardMsg)
           });
-        });
-
-        const baseMsg = msg + ` | Card ends after <strong>${cardKm.toFixed(0)} km</strong> (${kmLeft.toFixed(0)} km short)`;
-        showBanner(baseMsg + ` — finding place…`);
-
-        reverseGeocode(pos[0], pos[1]).then(({ city, country }) => {
-          if (lookupId !== cardEndLookupId) return;
-          const place = [city, country].filter(Boolean).join(', ');
-          if (place) {
-            showBanner(baseMsg + ` near <strong>${place}</strong>`);
-            const label = cardEndMarker && cardEndMarker.getElement() && cardEndMarker.getElement().querySelector('.card-end-label');
-            cardEndLabelText = `⏱ Card ends · ${city || country}`;
-            if (label && !label.classList.contains('copied')) label.textContent = cardEndLabelText;
-          } else {
-            showBanner(baseMsg);
-          }
-        }).catch(() => {
-          if (lookupId === cardEndLookupId) showBanner(baseMsg);
-        });
-        return;
+        }
       }
 
-      showBanner(msg);
+      showBanner(finalMsg);
+
+      (async () => {
+        for (let i = 0; i < lookups.length; i++) {
+          if (lookupId !== cardEndLookupId) return;
+          if (i > 0) await new Promise(r => setTimeout(r, 1100));
+          if (lookupId !== cardEndLookupId) return;
+          const q = lookups[i];
+          try {
+            const { city, country } = await reverseGeocode(q.pos[0], q.pos[1]);
+            if (lookupId !== cardEndLookupId) return;
+            const place = [city, country].filter(Boolean).join(', ');
+            if (place) {
+              q.marker.setLabel(`${q.label} · ${city || country}`);
+              if (q.onPlace) q.onPlace(place);
+            } else if (q.onFail) {
+              q.onFail();
+            }
+          } catch (e) {
+            if (lookupId === cardEndLookupId && q.onFail) q.onFail();
+          }
+        }
+      })();
     }
 
     (function wireRouteExtras() {
       const breakBox = document.getElementById('route-add-break');
+      const restSelect = document.getElementById('route-daily-rest');
       const cardInput = document.getElementById('route-card-time');
       if (breakBox) breakBox.addEventListener('change', renderRouteSummary);
+      if (restSelect) restSelect.addEventListener('change', renderRouteSummary);
       if (cardInput) {
         let t = null;
         cardInput.addEventListener('input', () => {
