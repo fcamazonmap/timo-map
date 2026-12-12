@@ -509,6 +509,61 @@
       background-color: var(--accent-hover);
     }
 
+    .route-extras {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .route-break-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--card-text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .route-break-toggle input {
+      margin: 0;
+      accent-color: var(--accent-color);
+    }
+
+    #route-planner .route-card-field input {
+      text-transform: none;
+    }
+
+    .card-end-label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transform: translate(-50%, -100%);
+      margin-top: -6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #f59e0b;
+      color: #1c1c1c;
+      font-family: var(--font-display, sans-serif);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+      border: 2px solid #fff;
+    }
+
+    .card-end-label::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      margin-left: -6px;
+      border: 6px solid transparent;
+      border-top-color: #f59e0b;
+    }
+
     .fc-card {
       background: var(--card-bg);
       border: 2px solid var(--fc-color);
@@ -1745,7 +1800,7 @@
       #route-planner.open #route-planner-header{background:none;color:var(--text-header);margin-bottom:0;padding-bottom:8px}
       #route-planner.open #route-planner-header h2{font-weight:700}
       #route-planner-body{max-height:0;overflow:hidden;padding:0 14px;background:none;transition:max-height .32s ease}
-      #route-planner.open #route-planner-body{max-height:340px;overflow:visible;padding-bottom:14px}
+      #route-planner.open #route-planner-body{max-height:440px;overflow:visible;padding-bottom:14px}
       #route-planner .route-field label{display:none}
       #route-planner .route-fields-with-swap{display:flex;align-items:center;gap:10px}
       #route-planner .route-fields-stack{flex:1;min-width:0}
@@ -1757,6 +1812,8 @@
       #route-planner .route-side-buttons svg{width:24px;height:24px;fill:currentColor}
       #swap-route-btn{color:#4f9dff!important}#reset-route-btn{color:#ff6b6b!important}
       #route-planner .route-actions{margin-top:4px}
+      #route-planner .route-break-toggle{color:var(--text-header);font-size:13px;margin:0 2px 2px}
+      #route-planner .route-card-field{margin:0}
       #btn-calc-route{width:100%;height:50px;border:0;border-radius:14px;font-size:16px;font-weight:700;background:var(--accent-color);color:var(--accent-text)}
       #route-planner .autocomplete-suggestions{top:auto;bottom:100%;z-index:10}
       #sidebar{display:none;top:calc(132px + env(safe-area-inset-top,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));left:8px;right:8px;width:auto;max-height:none;border-radius:24px;z-index:1700}
@@ -1833,6 +1890,17 @@
             <button id="reset-route-btn" onclick="resetSelections()" title="Clear route">
               <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.59 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
             </button>
+          </div>
+        </div>
+
+        <div class="route-extras">
+          <label class="route-break-toggle" title="Adds a 45 min break for every 4h 30m of driving">
+            <input type="checkbox" id="route-add-break" checked>
+            <span>Add 45 min break (over 4h 30m)</span>
+          </label>
+          <div class="route-field route-card-field">
+            <label for="route-card-time">Driver card time left:</label>
+            <input type="text" id="route-card-time" placeholder="Card time, e.g. 3:20" autocomplete="off" inputmode="text">
           </div>
         </div>
 
@@ -2588,6 +2656,9 @@
     let selectedPoint1 = null;
     let selectedPoint2 = null;
     let currentRoutePolyline = null;
+    let lastRouteInfo = null;
+    let cardEndMarker = null;
+    let cardEndLookupId = 0;
     let boxMarkers = [];
     let circlesVisible = true;
     let showingAll = false;
@@ -3578,6 +3649,8 @@
         map.removeLayer(currentRoutePolyline);
         currentRoutePolyline = null;
       }
+      removeCardEndMarker();
+      lastRouteInfo = null;
       boxMarkers.forEach(m => map.removeLayer(m));
       boxMarkers = [];
     }
@@ -3779,9 +3852,6 @@
           const route = data.routes[0];
           const distanceKm = route.distance / 1000;
 
-          const travelHours = distanceKm / 90;
-          const timeText = formatHours(travelHours + (20 / 60));
-
           removeRouteLine();
 
           [p1, p2].forEach(p => {
@@ -3807,8 +3877,8 @@
 
           map.fitBounds(currentRoutePolyline.getBounds(), { padding: [50, 50] });
 
-          const bannerMsg = `Route: <strong>${p1.code}</strong> ➔ <strong>${p2.code}</strong> | Distance: <strong>${distanceKm.toFixed(1)} km</strong> | Est. Truck Time: <strong>${timeText}</strong> (Max 90 km/h + 20m buffer)`;
-          showBanner(bannerMsg);
+          lastRouteInfo = { p1, p2, distanceKm, coordinates };
+          renderRouteSummary();
 
         } else {
           showBanner(`Could not calculate driving route between <strong>${p1.code}</strong> and <strong>${p2.code}</strong>.`, true);
@@ -3822,6 +3892,164 @@
         calcBtn.innerHTML = originalBtnHtml;
       }
     }
+
+    const TRUCK_SPEED_KMH = 90;
+    const DRIVE_BLOCK_HOURS = 4.5;   // 4h 30m of driving before a break is due
+    const BREAK_HOURS = 0.75;        // 45 min break
+
+    // Reads driver card time: "3:20", "3h20", "3h 20m", "200m", "45min" or decimal hours "3.5"
+    function parseCardTime(raw) {
+      const s = (raw || '').trim().toLowerCase().replace(',', '.');
+      if (!s) return null;
+      let m;
+      if ((m = s.match(/^(\d{1,2})\s*[:.]\s*(\d{2})$/)) && s.includes(':')) {
+        return Number(m[1]) + Number(m[2]) / 60;
+      }
+      if ((m = s.match(/^(\d{1,2})\s*h(?:ours?|rs?)?\s*(?:(\d{1,2})\s*(?:m|min|mins|minutes)?)?$/))) {
+        return Number(m[1]) + (m[2] ? Number(m[2]) / 60 : 0);
+      }
+      if ((m = s.match(/^(\d{1,3})\s*(?:m|min|mins|minutes)$/))) {
+        return Number(m[1]) / 60;
+      }
+      if ((m = s.match(/^\d{1,2}(?:\.\d+)?$/))) {
+        return Number(s);
+      }
+      return null;
+    }
+
+    function haversineKm(a, b) {
+      const R = 6371;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(b[0] - a[0]);
+      const dLng = toRad(b[1] - a[1]);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+
+    // Point on the route line at the given fraction (0–1) of its length
+    function pointAlongRoute(coords, fraction) {
+      if (coords.length < 2) return coords[0];
+      const seg = [];
+      let total = 0;
+      for (let i = 1; i < coords.length; i++) {
+        const d = haversineKm(coords[i - 1], coords[i]);
+        seg.push(d);
+        total += d;
+      }
+      const target = total * Math.min(Math.max(fraction, 0), 1);
+      let run = 0;
+      for (let i = 0; i < seg.length; i++) {
+        if (run + seg[i] >= target) {
+          const t = seg[i] > 0 ? (target - run) / seg[i] : 0;
+          const a = coords[i], b = coords[i + 1];
+          return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        }
+        run += seg[i];
+      }
+      return coords[coords.length - 1];
+    }
+
+    function removeCardEndMarker() {
+      cardEndLookupId++;
+      if (cardEndMarker) {
+        map.removeLayer(cardEndMarker);
+        cardEndMarker = null;
+      }
+    }
+
+    function renderRouteSummary() {
+      if (!lastRouteInfo) return;
+      const { p1, p2, distanceKm, coordinates } = lastRouteInfo;
+
+      const driveHours = distanceKm / TRUCK_SPEED_KMH;
+      const addBreak = document.getElementById('route-add-break').checked;
+      const breaksNeeded = Math.max(0, Math.ceil(driveHours / DRIVE_BLOCK_HOURS - 1e-9) - 1);
+      const breaks = addBreak ? breaksNeeded : 0;
+      const totalHours = driveHours + breaks * BREAK_HOURS;
+
+      let msg = `Route: <strong>${p1.code}</strong> ➔ <strong>${p2.code}</strong> | Distance: <strong>${distanceKm.toFixed(1)} km</strong> | Est. Truck Time: <strong>${formatHours(totalHours)}</strong>`;
+      if (breaks > 0) {
+        msg += ` (${formatHours(driveHours)} driving + ${breaks > 1 ? breaks + ' × ' : ''}45m break, max 90 km/h)`;
+      } else if (breaksNeeded > 0) {
+        msg += ` (max 90 km/h, over 4h 30m — break not added)`;
+      } else {
+        msg += ` (max 90 km/h)`;
+      }
+
+      removeCardEndMarker();
+      const cardInput = document.getElementById('route-card-time');
+      const cardRaw = cardInput.value;
+      const cardHours = parseCardTime(cardRaw);
+
+      if (cardRaw.trim() && cardHours === null) {
+        msg += ` | <strong>Card time not understood</strong> — try 3:20 or 3h20`;
+        showBanner(msg);
+        return;
+      }
+
+      if (cardHours !== null) {
+        const cardKm = cardHours * TRUCK_SPEED_KMH;
+        if (cardKm >= distanceKm) {
+          msg += ` | Card: reaches <strong>${p2.code}</strong> with <strong>${formatHours(cardHours - driveHours)}</strong> left`;
+          showBanner(msg);
+          return;
+        }
+
+        const pos = pointAlongRoute(coordinates, cardKm / distanceKm);
+        const kmLeft = distanceKm - cardKm;
+        const lookupId = cardEndLookupId;
+
+        cardEndMarker = L.marker(pos, {
+          icon: L.divIcon({
+            className: 'label-container-icon',
+            html: `<div class="card-end-label">⏱ Card ends</div>`,
+            iconSize: [0, 0]
+          }),
+          zIndexOffset: 1000
+        }).addTo(map);
+        cardEndMarker.bindPopup(`Driver card runs out here<br>${cardKm.toFixed(0)} km from ${p1.code}, ${kmLeft.toFixed(0)} km before ${p2.code}<br>${pos[0].toFixed(4)}, ${pos[1].toFixed(4)}`);
+
+        const baseMsg = msg + ` | Card ends after <strong>${cardKm.toFixed(0)} km</strong> (${kmLeft.toFixed(0)} km short)`;
+        showBanner(baseMsg + ` — finding place…`);
+
+        reverseGeocode(pos[0], pos[1]).then(({ city, country }) => {
+          if (lookupId !== cardEndLookupId) return;
+          const place = [city, country].filter(Boolean).join(', ');
+          if (place) {
+            showBanner(baseMsg + ` near <strong>${place}</strong>`);
+            const label = cardEndMarker && cardEndMarker.getElement() && cardEndMarker.getElement().querySelector('.card-end-label');
+            if (label) label.textContent = `⏱ Card ends · ${city || country}`;
+          } else {
+            showBanner(baseMsg);
+          }
+        }).catch(() => {
+          if (lookupId === cardEndLookupId) showBanner(baseMsg);
+        });
+        return;
+      }
+
+      showBanner(msg);
+    }
+
+    (function wireRouteExtras() {
+      const breakBox = document.getElementById('route-add-break');
+      const cardInput = document.getElementById('route-card-time');
+      if (breakBox) breakBox.addEventListener('change', renderRouteSummary);
+      if (cardInput) {
+        let t = null;
+        cardInput.addEventListener('input', () => {
+          clearTimeout(t);
+          t = setTimeout(renderRouteSummary, 700);
+        });
+        cardInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            clearTimeout(t);
+            if (lastRouteInfo) renderRouteSummary();
+            else triggerBoxRoute();
+          }
+        });
+      }
+    })();
 
     function createMapLabelMarker(fc, distText, isOrigin) {
       let htmlContent = '';
