@@ -552,6 +552,16 @@
       white-space: nowrap;
       box-shadow: 0 4px 14px rgba(0,0,0,0.3);
       border: 2px solid #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .card-end-label.copied {
+      background: #22c55e;
+    }
+
+    .card-end-label.copied::after {
+      border-top-color: #22c55e;
     }
 
     .card-end-label::after {
@@ -1900,7 +1910,7 @@
           </label>
           <div class="route-field route-card-field">
             <label for="route-card-time">Driver card time left:</label>
-            <input type="text" id="route-card-time" placeholder="Card time, e.g. 3:20" autocomplete="off" inputmode="text">
+            <input type="text" id="route-card-time" placeholder="Card time, e.g. 8h or 3h20" autocomplete="off" inputmode="text">
           </div>
         </div>
 
@@ -3949,6 +3959,30 @@
       return coords[coords.length - 1];
     }
 
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function removeCardEndMarker() {
       cardEndLookupId++;
       if (cardEndMarker) {
@@ -4002,12 +4036,26 @@
         cardEndMarker = L.marker(pos, {
           icon: L.divIcon({
             className: 'label-container-icon',
-            html: `<div class="card-end-label">⏱ Card ends</div>`,
+            html: `<div class="card-end-label" title="Click to copy coordinates">⏱ Card ends</div>`,
             iconSize: [0, 0]
           }),
           zIndexOffset: 1000
         }).addTo(map);
-        cardEndMarker.bindPopup(`Driver card runs out here<br>${cardKm.toFixed(0)} km from ${p1.code}, ${kmLeft.toFixed(0)} km before ${p2.code}<br>${pos[0].toFixed(4)}, ${pos[1].toFixed(4)}`);
+        let cardEndLabelText = '⏱ Card ends';
+        const coordsText = `${pos[0].toFixed(5)}, ${pos[1].toFixed(5)}`;
+        cardEndMarker.on('click', () => {
+          const el = cardEndMarker && cardEndMarker.getElement() && cardEndMarker.getElement().querySelector('.card-end-label');
+          copyTextToClipboard(coordsText).then(ok => {
+            if (!el) return;
+            el.textContent = ok ? `✓ Copied ${coordsText}` : `Copy failed: ${coordsText}`;
+            el.classList.toggle('copied', ok);
+            clearTimeout(el._resetTimer);
+            el._resetTimer = setTimeout(() => {
+              el.textContent = cardEndLabelText;
+              el.classList.remove('copied');
+            }, 1800);
+          });
+        });
 
         const baseMsg = msg + ` | Card ends after <strong>${cardKm.toFixed(0)} km</strong> (${kmLeft.toFixed(0)} km short)`;
         showBanner(baseMsg + ` — finding place…`);
@@ -4018,7 +4066,8 @@
           if (place) {
             showBanner(baseMsg + ` near <strong>${place}</strong>`);
             const label = cardEndMarker && cardEndMarker.getElement() && cardEndMarker.getElement().querySelector('.card-end-label');
-            if (label) label.textContent = `⏱ Card ends · ${city || country}`;
+            cardEndLabelText = `⏱ Card ends · ${city || country}`;
+            if (label && !label.classList.contains('copied')) label.textContent = cardEndLabelText;
           } else {
             showBanner(baseMsg);
           }
