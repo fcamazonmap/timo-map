@@ -740,6 +740,205 @@
       color: #fff;
     }
 
+    .route-rest-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px dashed var(--dropdown-border);
+      background: transparent;
+      color: var(--card-text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .route-rest-btn:hover {
+      border-color: var(--accent-color);
+    }
+
+    .route-rest-btn.has-rest {
+      border-style: solid;
+      border-color: var(--accent-color);
+      background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+    }
+
+    #route-rest-btn-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .route-rest-btn-edit {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+
+    #rest-popup-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(0,0,0,0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    #rest-popup-overlay.open {
+      display: flex;
+    }
+
+    .rest-popup {
+      width: 320px;
+      max-width: 100%;
+      background: var(--sidebar-bg);
+      color: var(--card-text);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-display, inherit);
+    }
+
+    .rest-popup-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .rest-popup-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .rest-popup-sub {
+      font-size: 12px;
+      color: color-mix(in srgb, var(--card-text) 65%, transparent);
+    }
+
+    .rest-opt {
+      border: 1.5px solid color-mix(in srgb, var(--card-text) 15%, transparent);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--card-text);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    button.rest-opt,
+    .rest-opt-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+    }
+
+    .rest-opt-main {
+      border: 0;
+      background: none;
+      border-radius: 12px;
+    }
+
+    .rest-opt.selected {
+      border-color: var(--accent-color);
+      background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+    }
+
+    .rest-opt-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .rest-opt-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rest-opt-text b {
+      font-size: 14px;
+    }
+
+    .rest-opt-text small {
+      font-size: 12px;
+      color: color-mix(in srgb, var(--card-text) 65%, transparent);
+    }
+
+    .rest-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid color-mix(in srgb, var(--card-text) 35%, transparent);
+      flex: none;
+      box-sizing: border-box;
+    }
+
+    .rest-opt.selected .rest-check {
+      border-color: var(--accent-color);
+      background: var(--accent-color);
+      box-shadow: inset 0 0 0 3px var(--sidebar-bg);
+    }
+
+    .rest-sleep-choices {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px 12px 42px;
+      font-size: 12px;
+    }
+
+    .rest-opt-sleep.open .rest-sleep-choices {
+      display: flex;
+    }
+
+    .rest-sleep-choices span {
+      flex: 1;
+      color: color-mix(in srgb, var(--card-text) 65%, transparent);
+    }
+
+    .rest-sleep-choices button {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid color-mix(in srgb, var(--card-text) 20%, transparent);
+      background: transparent;
+      color: var(--card-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .rest-sleep-choices button.active {
+      border-color: var(--accent-color);
+      background: var(--accent-color);
+      color: var(--accent-text);
+    }
+
+    .rest-done {
+      margin-top: 4px;
+      padding: 10px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent-color);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .route-rest-row {
       display: flex;
       align-items: center;
@@ -2027,6 +2226,7 @@
       #route-planner .route-actions{margin-top:4px}
       #route-planner .route-break-toggle{color:var(--text-header);font-size:13px;margin:0 2px 2px}
       #route-planner .route-card-field{margin:0}
+      #route-planner .route-rest-btn{color:var(--text-header);min-height:44px;border-radius:14px;font-size:14px;padding:8px 14px}
       #route-planner .route-rest-row{color:var(--text-header);font-size:13px;margin:0 2px}
       #route-planner .route-rest-row select{height:38px;font-size:14px;flex:1}
       #route-planner .copy-coords-btn{width:42px;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:var(--text-header)}
@@ -2114,22 +2314,11 @@
         </div>
 
         <div class="route-extras">
-          <label class="route-break-toggle" title="Adds a 45 min break for every 4h 30m of driving">
-            <input type="checkbox" id="route-add-break" checked>
-            <span>Add 45 min break (over 4h 30m)</span>
-          </label>
-          <div id="route-rest-wrap" class="route-rest-row" style="display:none">
-            <label for="route-day-limit">Drive/day</label>
-            <select id="route-day-limit" title="Daily driving limit before a daily rest">
-              <option value="9">9h</option>
-              <option value="10">10h</option>
-            </select>
-            <label for="route-daily-rest">Rest</label>
-            <select id="route-daily-rest" title="Length of the daily rest">
-              <option value="11">11h</option>
-              <option value="9">9h</option>
-            </select>
-          </div>
+          <button type="button" id="route-rest-btn" class="route-rest-btn" style="display:none" onclick="openRestPopup()">
+            <span class="route-rest-btn-icon">☕</span>
+            <span id="route-rest-btn-text">Add rest</span>
+            <span class="route-rest-btn-edit">Change</span>
+          </button>
           <div class="route-field route-card-field">
             <label for="route-card-time">Driver card time left:</label>
             <input type="text" id="route-card-time" placeholder="Card time, e.g. 8h or 3h20" autocomplete="off" inputmode="text">
@@ -2141,6 +2330,39 @@
         </div>
       </div>
     </section>
+
+    <div id="rest-popup-overlay" onclick="if (event.target === this) closeRestPopup()">
+      <div class="rest-popup" role="dialog" aria-modal="true" aria-labelledby="rest-popup-title">
+        <div class="rest-popup-head">
+          <div>
+            <div id="rest-popup-title" class="rest-popup-title">Rest on this route</div>
+            <div id="rest-popup-sub" class="rest-popup-sub"></div>
+          </div>
+          <button class="clear-btn" onclick="closeRestPopup()" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.59 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+        </div>
+
+        <button type="button" id="rest-opt-break" class="rest-opt" onclick="toggleRestBreak()" aria-pressed="false">
+          <span class="rest-opt-icon">☕</span>
+          <span class="rest-opt-text"><b>45 min break</b><small id="rest-opt-break-sub">After 4h 30m of driving</small></span>
+          <span class="rest-check" aria-hidden="true"></span>
+        </button>
+
+        <div id="rest-opt-sleep" class="rest-opt rest-opt-sleep">
+          <button type="button" id="rest-sleep-toggle" class="rest-opt-main" onclick="toggleRestSleep()" aria-pressed="false">
+            <span class="rest-opt-icon">🛏</span>
+            <span class="rest-opt-text"><b>Sleep rest</b><small>After 9h of driving</small></span>
+            <span class="rest-check" aria-hidden="true"></span>
+          </button>
+          <div id="rest-sleep-choices" class="rest-sleep-choices">
+            <span>How long?</span>
+            <button type="button" data-hours="9" onclick="setRestSleepHours(9)">9 hours</button>
+            <button type="button" data-hours="11" onclick="setRestSleepHours(11)">11 hours</button>
+          </div>
+        </div>
+
+        <button type="button" class="rest-done" onclick="closeRestPopup()">Done</button>
+      </div>
+    </div>
 
     <button id="settings-btn" onclick="openSettingsModal()" title="Settings">
       <svg viewBox="0 0 24 24">
@@ -2891,6 +3113,9 @@
     let lastRouteInfo = null;
     let cardEndMarker = null;
     let routeStopMarkers = [];
+    let restBreakOn = false;      // 45 min break chosen in the rest pop-up
+    let restSleepOn = false;      // sleep rest chosen in the rest pop-up
+    let restSleepHours = 0;       // 9 or 11 once chosen
     let cardEndLookupId = 0;
     let boxMarkers = [];
     let circlesVisible = true;
@@ -3884,8 +4109,8 @@
       }
       removeCardEndMarker();
       lastRouteInfo = null;
-      const restWrapEl = document.getElementById('route-rest-wrap');
-      if (restWrapEl) restWrapEl.style.display = 'none';
+      const restBtnEl = document.getElementById('route-rest-btn');
+      if (restBtnEl) restBtnEl.style.display = 'none';
       boxMarkers.forEach(m => map.removeLayer(m));
       boxMarkers = [];
     }
@@ -4323,26 +4548,25 @@
       const lookupId = cardEndLookupId;
 
       const driveHours = distanceKm / TRUCK_SPEED_KMH;
-      const addBreak = document.getElementById('route-add-break').checked;
+      const canBreak = driveHours > DRIVE_BLOCK_HOURS + 1e-9;
+      const canSleep = driveHours > 9 + 1e-9;
+      const useBreak = canBreak && restBreakOn;
+      const restHours = canSleep && restSleepOn ? restSleepHours : 0;
 
-      const restWrap = document.getElementById('route-rest-wrap');
-      const overNine = driveHours > 9 + 1e-9;
-      restWrap.style.display = overNine ? '' : 'none';
-      const dayLimit = Number(document.getElementById('route-day-limit').value) || 9;
-      const restHours = Number(document.getElementById('route-daily-rest').value) || 11;
-
-      const planned = planRouteStops(driveHours, dayLimit);
-      const breaksDue = planned.filter(x => x.kind === 'break').length;
-      const rests = planned.filter(x => x.kind === 'rest').length;
-      const stops = planned.filter(x => x.kind === 'rest' || addBreak);
-      const breakCount = addBreak ? breaksDue : 0;
+      const planned = planRouteStops(driveHours, restHours ? 9 : Infinity);
+      const stops = planned.filter(x => x.kind === 'rest' || useBreak);
+      const breakCount = stops.filter(x => x.kind === 'break').length;
+      const rests = stops.filter(x => x.kind === 'rest').length;
       const totalHours = driveHours + breakCount * BREAK_HOURS + rests * restHours;
+
+      updateRestButton(canBreak, breakCount, rests, restHours);
+      updateRestPopup();
 
       // Pins on the map
       const lookups = [];
       stops.forEach(stop => {
         const pos = pointAlongRoute(coordinates, (stop.atHours * TRUCK_SPEED_KMH) / distanceKm);
-        const label = stop.kind === 'rest' ? `🛏 ${restHours}h rest` : `☕ 45m break`;
+        const label = stop.kind === 'rest' ? `🛏 ${restHours}h sleep` : `☕ 45m break`;
         const marker = addRouteStopPin(pos, stop.kind, label);
         lookups.push({ marker, label, pos });
       });
@@ -4354,13 +4578,11 @@
           <div class="rs-tile" title="Max 90 km/h"><span>Total time</span><b>${formatHours(totalHours)}</b></div>
         </div>
         <div class="rs-row"><span>Driving</span><span>${formatHours(driveHours)}</span></div>`;
-      if (breaksDue > 0) {
-        html += addBreak
-          ? `<div class="rs-row"><span>Breaks</span><span>${breaksDue} × 45m</span></div>`
-          : `<div class="rs-row rs-warn"><span>Breaks</span><span>${breaksDue} due, not added</span></div>`;
+      if (breakCount > 0) {
+        html += `<div class="rs-row"><span>Breaks</span><span>${breakCount} × 45m</span></div>`;
       }
       if (rests > 0) {
-        html += `<div class="rs-row"><span>Daily rest</span><span>${rests} × ${restHours}h <span class="rs-sub">(${dayLimit}h/day)</span></span></div>`;
+        html += `<div class="rs-row"><span>Sleep rest</span><span>${rests} × ${restHours}h</span></div>`;
       }
 
       const cardRaw = document.getElementById('route-card-time').value;
@@ -4418,14 +4640,74 @@
       })();
     }
 
+    function updateRestButton(canBreak, breakCount, rests, restHours) {
+      const btn = document.getElementById('route-rest-btn');
+      if (!btn) return;
+      btn.style.display = canBreak ? '' : 'none';
+      const parts = [];
+      if (breakCount) parts.push(`${breakCount} × 45m break`);
+      if (rests) parts.push(`${rests} × ${restHours}h sleep`);
+      document.getElementById('route-rest-btn-text').textContent = parts.length ? parts.join(' + ') : 'Add rest';
+      btn.classList.toggle('has-rest', parts.length > 0);
+    }
+
+    function updateRestPopup() {
+      const driveHours = lastRouteInfo ? lastRouteInfo.distanceKm / TRUCK_SPEED_KMH : 0;
+      const canSleep = driveHours > 9 + 1e-9;
+      document.getElementById('rest-popup-sub').textContent = lastRouteInfo ? `${formatHours(driveHours)} of driving` : '';
+
+      const breakOpt = document.getElementById('rest-opt-break');
+      breakOpt.classList.toggle('selected', restBreakOn);
+      breakOpt.setAttribute('aria-pressed', String(restBreakOn));
+      document.getElementById('rest-opt-break-sub').textContent = driveHours > 2 * DRIVE_BLOCK_HOURS
+        ? 'After every 4h 30m of driving'
+        : 'After 4h 30m of driving';
+
+      const sleepOpt = document.getElementById('rest-opt-sleep');
+      sleepOpt.style.display = canSleep ? '' : 'none';
+      sleepOpt.classList.toggle('selected', restSleepOn && !!restSleepHours);
+      sleepOpt.classList.toggle('open', restSleepOn);
+      document.getElementById('rest-sleep-toggle').setAttribute('aria-pressed', String(restSleepOn));
+      sleepOpt.querySelectorAll('.rest-sleep-choices button').forEach(b => {
+        b.classList.toggle('active', restSleepOn && Number(b.dataset.hours) === restSleepHours);
+      });
+    }
+
+    function openRestPopup() {
+      updateRestPopup();
+      document.getElementById('rest-popup-overlay').classList.add('open');
+    }
+
+    function closeRestPopup() {
+      document.getElementById('rest-popup-overlay').classList.remove('open');
+    }
+
+    function toggleRestBreak() {
+      restBreakOn = !restBreakOn;
+      renderRouteSummary();
+      updateRestPopup();
+    }
+
+    function toggleRestSleep() {
+      restSleepOn = !restSleepOn;
+      if (!restSleepOn) restSleepHours = 0;
+      renderRouteSummary();
+      updateRestPopup();
+    }
+
+    function setRestSleepHours(hours) {
+      restSleepOn = true;
+      restSleepHours = hours;
+      renderRouteSummary();
+      updateRestPopup();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeRestPopup();
+    });
+
     (function wireRouteExtras() {
-      const breakBox = document.getElementById('route-add-break');
-      const restSelect = document.getElementById('route-daily-rest');
       const cardInput = document.getElementById('route-card-time');
-      if (breakBox) breakBox.addEventListener('change', renderRouteSummary);
-      if (restSelect) restSelect.addEventListener('change', renderRouteSummary);
-      const dayLimitSelect = document.getElementById('route-day-limit');
-      if (dayLimitSelect) dayLimitSelect.addEventListener('change', renderRouteSummary);
       if (cardInput) {
         let t = null;
         cardInput.addEventListener('input', () => {
