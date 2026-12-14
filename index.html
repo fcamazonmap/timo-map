@@ -231,18 +231,135 @@
     }
 
     .clear-btn {
-      background-color: #eaeded;
-      border: 1px solid #ccc;
-      color: #333;
-      padding: 4px 8px;
-      font-size: 11px;
-      border-radius: 4px;
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--card-text);
       cursor: pointer;
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.7;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .clear-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
     }
 
     .clear-btn:hover {
-      background-color: #ddd;
+      opacity: 1;
+      background: color-mix(in srgb, var(--card-text) 12%, transparent);
+    }
+
+    #selection-banner.route-mode {
+      align-items: flex-start;
+      padding: 12px 14px;
+      width: 300px;
+      max-width: calc(100vw - 40px);
+      box-sizing: border-box;
+    }
+
+    @media (max-width:768px) {
+      #selection-banner.route-mode { width: auto; max-width: none; }
+    }
+
+    #selection-banner.route-mode #banner-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rs-head {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 2px 0 10px;
+      overflow-wrap: anywhere;
+    }
+
+    #selection-banner .rs-head strong {
+      color: var(--fc-color);
+    }
+
+    .rs-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .rs-tile {
+      background: color-mix(in srgb, var(--card-text) 8%, transparent);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .rs-tile span,
+    .rs-row span:first-child,
+    .rs-sub {
+      color: color-mix(in srgb, var(--card-text) 65%, transparent);
+    }
+
+    .rs-tile span {
+      display: block;
+      font-size: 11px;
+    }
+
+    .rs-tile b {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--card-text);
+      white-space: nowrap;
+    }
+
+    .rs-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--card-text) 12%, transparent);
+    }
+
+    .rs-row span:last-child {
+      text-align: right;
+    }
+
+    .rs-row.rs-warn span:last-child {
+      color: #f59e0b;
+    }
+
+    .rs-card {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-top: 8px;
+    }
+
+    .rs-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      margin-top: 5px;
+      flex: none;
+    }
+
+    .rs-card.rs-ok .rs-dot {
+      background: #22c55e;
+    }
+
+    .rs-card.rs-bad .rs-dot {
+      background: #ea4335;
+    }
+
+    .rs-sub {
+      font-size: 12px;
     }
 
     #sidebar {
@@ -1911,7 +2028,7 @@
       #route-planner .route-break-toggle{color:var(--text-header);font-size:13px;margin:0 2px 2px}
       #route-planner .route-card-field{margin:0}
       #route-planner .route-rest-row{color:var(--text-header);font-size:13px;margin:0 2px}
-      #route-planner .route-rest-row select{height:38px;font-size:14px}
+      #route-planner .route-rest-row select{height:38px;font-size:14px;flex:1}
       #route-planner .copy-coords-btn{width:42px;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:var(--text-header)}
       #route-planner .copy-coords-btn.copied{background:#22c55e;color:#fff}
       #route-planner .copy-coords-btn.failed{background:#ef4444;color:#fff}
@@ -1940,7 +2057,7 @@
 
     <div id="selection-banner">
       <span id="banner-text">Select a facility to highlight</span>
-      <button class="clear-btn" onclick="resetSelections()">Reset Selection</button>
+      <button class="clear-btn" onclick="resetSelections()" title="Reset selection" aria-label="Reset selection"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.59 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
     </div>
 
     <div id="map"></div>
@@ -2002,11 +2119,15 @@
             <span>Add 45 min break (over 4h 30m)</span>
           </label>
           <div id="route-rest-wrap" class="route-rest-row" style="display:none">
-            <label for="route-daily-rest">Over 9h driving — daily rest:</label>
-            <select id="route-daily-rest">
-              <option value="0">None</option>
-              <option value="9">9h rest</option>
-              <option value="11">11h rest</option>
+            <label for="route-day-limit">Drive/day</label>
+            <select id="route-day-limit" title="Daily driving limit before a daily rest">
+              <option value="9">9h</option>
+              <option value="10">10h</option>
+            </select>
+            <label for="route-daily-rest">Rest</label>
+            <select id="route-daily-rest" title="Length of the daily rest">
+              <option value="11">11h</option>
+              <option value="9">9h</option>
             </select>
           </div>
           <div class="route-field route-card-field">
@@ -3855,8 +3976,9 @@
       filterFacilities();
     }
 
-    function showBanner(htmlContent, isError) {
+    function showBanner(htmlContent, isError, isRouteSummary) {
       const banner = document.getElementById('selection-banner');
+      banner.classList.toggle('route-mode', !!isRouteSummary);
       if (document.getElementById('toggle-selection-banner').checked) {
         document.getElementById('banner-text').innerHTML = htmlContent;
         banner.classList.toggle('error', !!isError);
@@ -4159,6 +4281,40 @@
       });
     }
 
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function formatKm(km) {
+      return `${Math.round(km).toLocaleString('en-US')} km`;
+    }
+
+    // Walks the driving time and returns where each 45m break and each daily rest falls.
+    // EU-style: break after every 4h 30m of driving; daily rest once the day's driving reaches the limit (9h or 10h).
+    function planRouteStops(driveHours, dayLimit) {
+      const eps = 1e-6;
+      const stops = [];
+      let t = 0, sinceBreak = 0, today = 0;
+      for (let guard = 0; guard < 500; guard++) {
+        const nextBreakAt = t + (DRIVE_BLOCK_HOURS - sinceBreak);
+        const nextRestAt = t + (dayLimit - today);
+        const next = Math.min(nextBreakAt, nextRestAt);
+        if (next >= driveHours - eps) break;
+        const dt = next - t;
+        t = next;
+        if (nextRestAt <= nextBreakAt + eps) {
+          stops.push({ atHours: t, kind: 'rest' });
+          today = 0;
+          sinceBreak = 0;
+        } else {
+          stops.push({ atHours: t, kind: 'break' });
+          today += dt;
+          sinceBreak = 0;
+        }
+      }
+      return stops;
+    }
+
     function renderRouteSummary() {
       if (!lastRouteInfo) return;
       const { p1, p2, distanceKm, coordinates } = lastRouteInfo;
@@ -4170,73 +4326,75 @@
       const addBreak = document.getElementById('route-add-break').checked;
 
       const restWrap = document.getElementById('route-rest-wrap');
-      const needsRest = driveHours > 9 + 1e-9;
-      restWrap.style.display = needsRest ? '' : 'none';
-      const restHours = needsRest ? (Number(document.getElementById('route-daily-rest').value) || 0) : 0;
+      const overNine = driveHours > 9 + 1e-9;
+      restWrap.style.display = overNine ? '' : 'none';
+      const dayLimit = Number(document.getElementById('route-day-limit').value) || 9;
+      const restHours = Number(document.getElementById('route-daily-rest').value) || 11;
 
-      // A stop is due after every 4h 30m of driving; every second one (9h) can be the daily rest
-      const stopsDue = Math.max(0, Math.ceil(driveHours / DRIVE_BLOCK_HOURS - 1e-9) - 1);
-      const stops = [];
-      for (let k = 1; k <= stopsDue; k++) {
-        const atHours = k * DRIVE_BLOCK_HOURS;
-        if (k % 2 === 0 && restHours) stops.push({ atHours, kind: 'rest', dur: restHours });
-        else if (addBreak) stops.push({ atHours, kind: 'break', dur: BREAK_HOURS });
-      }
-      const breakCount = stops.filter(x => x.kind === 'break').length;
-      const restCount = stops.filter(x => x.kind === 'rest').length;
-      const totalHours = driveHours + stops.reduce((sum, x) => sum + x.dur, 0);
+      const planned = planRouteStops(driveHours, dayLimit);
+      const breaksDue = planned.filter(x => x.kind === 'break').length;
+      const rests = planned.filter(x => x.kind === 'rest').length;
+      const stops = planned.filter(x => x.kind === 'rest' || addBreak);
+      const breakCount = addBreak ? breaksDue : 0;
+      const totalHours = driveHours + breakCount * BREAK_HOURS + rests * restHours;
 
-      let msg = `Route: <strong>${p1.code}</strong> ➔ <strong>${p2.code}</strong> | Distance: <strong>${distanceKm.toFixed(1)} km</strong> | Est. Truck Time: <strong>${formatHours(totalHours)}</strong>`;
-      const parts = [];
-      if (breakCount) parts.push(`${breakCount > 1 ? breakCount + ' × ' : ''}45m break`);
-      if (restCount) parts.push(`${restCount > 1 ? restCount + ' × ' : ''}${restHours}h rest`);
-      if (parts.length) {
-        msg += ` (${formatHours(driveHours)} driving + ${parts.join(' + ')}, max 90 km/h)`;
-      } else if (stopsDue > 0) {
-        msg += ` (max 90 km/h, over 4h 30m — break not added)`;
-      } else {
-        msg += ` (max 90 km/h)`;
-      }
-      if (needsRest && !restHours) msg += ` | Over 9h driving — pick a daily rest`;
-
-      // Geocode queue (Nominatim allows ~1 request per second)
+      // Pins on the map
       const lookups = [];
-
       stops.forEach(stop => {
         const pos = pointAlongRoute(coordinates, (stop.atHours * TRUCK_SPEED_KMH) / distanceKm);
-        const label = stop.kind === 'rest' ? `🛏 ${stop.dur}h rest` : `☕ 45m break`;
+        const label = stop.kind === 'rest' ? `🛏 ${restHours}h rest` : `☕ 45m break`;
         const marker = addRouteStopPin(pos, stop.kind, label);
         lookups.push({ marker, label, pos });
       });
 
+      // Summary box
+      let html = `<div class="rs-head"><strong>${escapeHtml(p1.code)}</strong> ➔ <strong>${escapeHtml(p2.code)}</strong></div>
+        <div class="rs-tiles">
+          <div class="rs-tile"><span>Distance</span><b>${formatKm(distanceKm)}</b></div>
+          <div class="rs-tile" title="Max 90 km/h"><span>Total time</span><b>${formatHours(totalHours)}</b></div>
+        </div>
+        <div class="rs-row"><span>Driving</span><span>${formatHours(driveHours)}</span></div>`;
+      if (breaksDue > 0) {
+        html += addBreak
+          ? `<div class="rs-row"><span>Breaks</span><span>${breaksDue} × 45m</span></div>`
+          : `<div class="rs-row rs-warn"><span>Breaks</span><span>${breaksDue} due, not added</span></div>`;
+      }
+      if (rests > 0) {
+        html += `<div class="rs-row"><span>Daily rest</span><span>${rests} × ${restHours}h <span class="rs-sub">(${dayLimit}h/day)</span></span></div>`;
+      }
+
       const cardRaw = document.getElementById('route-card-time').value;
       const cardHours = parseCardTime(cardRaw);
-      let finalMsg = msg;
 
       if (cardRaw.trim() && cardHours === null) {
-        finalMsg += ` | <strong>Card time not understood</strong> — try 8h or 3h20`;
+        html += `<div class="rs-card rs-bad"><span class="rs-dot"></span><div>Card time not understood<div class="rs-sub">Try 8h or 3h20</div></div></div>`;
       } else if (cardHours !== null) {
         const cardKm = cardHours * TRUCK_SPEED_KMH;
         if (cardKm >= distanceKm) {
-          finalMsg += ` | Card: reaches <strong>${p2.code}</strong> with <strong>${formatHours(cardHours - driveHours)}</strong> left`;
+          html += `<div class="rs-card rs-ok"><span class="rs-dot"></span><div>Card reaches ${escapeHtml(p2.code)}<div class="rs-sub">${formatHours(cardHours - driveHours)} left on arrival</div></div></div>`;
         } else {
           const pos = pointAlongRoute(coordinates, cardKm / distanceKm);
           const kmLeft = distanceKm - cardKm;
           cardEndMarker = addRouteStopPin(pos, 'card', '⏱ Card ends');
-          const cardMsg = msg + ` | Card ends after <strong>${cardKm.toFixed(0)} km</strong> (${kmLeft.toFixed(0)} km short)`;
-          finalMsg = cardMsg + ` — finding place…`;
+          const shortText = `${formatKm(kmLeft)} short`;
+          html += `<div class="rs-card"><span class="rs-dot"></span><div>Card ends at ${formatKm(cardKm)}<div class="rs-sub" id="rs-card-sub">Finding place… · ${shortText}</div></div></div>`;
+          const setSub = text => {
+            const el = document.getElementById('rs-card-sub');
+            if (el) el.textContent = text;
+          };
           lookups.unshift({
             marker: cardEndMarker,
             label: '⏱ Card ends',
             pos,
-            onPlace: place => showBanner(cardMsg + ` near <strong>${place}</strong>`),
-            onFail: () => showBanner(cardMsg)
+            onPlace: place => setSub(`Near ${place} · ${shortText}`),
+            onFail: () => setSub(shortText)
           });
         }
       }
 
-      showBanner(finalMsg);
+      showBanner(html, false, true);
 
+      // Place names (Nominatim allows ~1 request per second)
       (async () => {
         for (let i = 0; i < lookups.length; i++) {
           if (lookupId !== cardEndLookupId) return;
@@ -4266,6 +4424,8 @@
       const cardInput = document.getElementById('route-card-time');
       if (breakBox) breakBox.addEventListener('change', renderRouteSummary);
       if (restSelect) restSelect.addEventListener('change', renderRouteSummary);
+      const dayLimitSelect = document.getElementById('route-day-limit');
+      if (dayLimitSelect) dayLimitSelect.addEventListener('change', renderRouteSummary);
       if (cardInput) {
         let t = null;
         cardInput.addEventListener('input', () => {
